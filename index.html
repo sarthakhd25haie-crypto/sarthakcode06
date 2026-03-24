@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Experiments</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #0f1b2d;
+    color: white;
+}
+
+.nav {
+    display: flex;
+    gap: 10px;
+    padding: 15px;
+    background: #081225;
+    justify-content: center;
+}
+
+button {
+    padding: 10px 15px;
+    border: none;
+    background: #3fb0ff;
+    color: black;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.container {
+    margin: 20px;
+    padding: 20px;
+    background: #081225;
+    border-radius: 10px;
+}
+
+pre {
+    background: black;
+    padding: 15px;
+    border-radius: 8px;
+    overflow-x: auto;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="nav">
+    <button onclick="showExp(1)">Exp1</button>
+    <button onclick="showExp(2)">Exp2</button>
+    <button onclick="showExp(3)">Exp3</button>
+    <button onclick="showExp(4)">Exp4</button>
+    <button onclick="showExp(5)">Exp5</button>
+    <button onclick="showExp(6)">Exp6</button>
+    <button onclick="showExp(7)">Exp7</button>
+</div>
+
+<div class="container" id="content"></div>
+
+<script>
+
+const data = {
+
+1: {
+title: "Experiment 1",
+output: `<h1>Welcome to My First HTML Page</h1>
+<p>Learning HTML Basics</p>`,
+
+code: `&lt;h1&gt;Welcome to My First HTML Page&lt;/h1&gt;
+&lt;p&gt;Learning HTML Basics&lt;/p&gt;`
+},
+
+2: {
+title: "Experiment 2",
+output: `<h2>College Profile</h2><p>Sample Table</p>`,
+code: `Semantic HTML + Table code`
+},
+
+3: {
+title: "Experiment 3",
+output: `<h2>Student Form</h2><input placeholder="Enter Name">`,
+code: `Form with input types (text, email, date, etc.)`
+},
+
+4: {
+title: "Experiment 4",
+output: `<h2>Styled Form</h2>`,
+code: `CSS styling (external stylesheet)`
+},
+
+5: {
+title: "Experiment 5",
+output: `<h2>Flexbox Layout</h2>`,
+code: `Flexbox responsive layout code`
+},
+
+6: {
+title: "Experiment 6",
+output: `<h2>Form Validation</h2>`,
+code: `JavaScript validation code`
+},
+
+7: {
+title: "Experiment 7",
+output: `<h2>Calculator</h2>`,
+code: `Calculator JS code`
+}
+
+};
+
+function showExp(num) {
+    document.getElementById("content").innerHTML = `
+        <h1>${data[num].title}</h1>
+        <h3>Output:</h3>
+        ${data[num].output}
+        <h3>Code:</h3>
+        <pre>${data[num].code}</pre>
+    `;
+}
+
+showExp(1);
+
+</script>
+
+</body>
+</html>
